@@ -12,4 +12,6 @@ This repository contain my progress, exercises, and projects as I learn modern P
 - Regular expression (python3.14)
 - File Manipulation (create, open(read, write), move, rename, copy)
 - Version Control (Git)
+- PostgreSQL basics (Create table, queries, populating, create table, join, update rows, aggregate functions)
+- Python OOP basics (class, instance, str, repr, inheritance, polymorphism, composition, module)
 
