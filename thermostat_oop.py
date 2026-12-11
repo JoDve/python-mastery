@@ -1,4 +1,7 @@
 # Create the class Thermostat with its methods (controls room's temperature)
+from multiprocessing import managers
+
+
 class Thermostat:
     def __init__(
                 self,
