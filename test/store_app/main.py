@@ -65,7 +65,7 @@ def main() -> None:
     assert store4.sell('Milk', 2) is True
     assert store4.get_stock() == {'Soda': 6, 'Butter': 2}, 'It must be equal'
 
-    print("All integration tests passed")
+    print("All integration tests passed successfully")
 
 if __name__ == "__main__":
     main()
