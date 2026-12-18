@@ -1,4 +1,5 @@
-''' Composition test: has-a vs. is-a'''
+"""Composition test: has-a vs. is-a"""
+
 
 class Inventory:
     def __init__(self, items: dict[str, int] | None = None) -> None:
@@ -24,31 +25,31 @@ class Inventory:
         return sum(self.items.values())
 
     def __repr__(self) -> str:
-        return f'Inventory(items={self.items!r})'
+        return f"Inventory(items={self.items!r})"
+
 
 class Character:
-    def __init__(self, name: str, hp: int)-> None:
+    def __init__(self, name: str, hp: int) -> None:
         self.name = name
         self.hp = hp
         self.inventory = Inventory()
 
 
+ch = Character("Raw", 100)
+ch1 = Character("test", 12)
+assert ch.inventory.items == {}, "ch.inventory must be {}"
 
-ch = Character('Raw', 100)
-ch1 = Character('test', 12)
-assert ch.inventory.items == {}  , 'ch.inventory must be {}'
+ch.inventory.add_item("money", 10)
+assert ch.inventory.items == {"money": 10}, "ch.inventory.items['money'] must be 10"
 
-ch.inventory.add_item('money', 10)
-assert ch.inventory.items == {'money': 10}, "ch.inventory.items['money'] must be 10"
+ch.inventory.add_item("Sword", 1)
+assert ch.inventory.items["Sword"] == 1, "ch must have 1 sword item"
 
-ch.inventory.add_item('Sword', 1)
-assert ch.inventory.items['Sword'] == 1, 'ch must have 1 sword item'
+assert ch.inventory.remove_item("aasd", 1) is False, "remove item must be False"
 
-assert ch.inventory.remove_item('aasd', 1) is False, 'remove item must be False'
+ch.inventory.remove_item("money", 9)
+assert ch.inventory.items["money"] == 1, "money must be 1 "
 
-ch.inventory.remove_item('money', 9)
-assert ch.inventory.items['money'] == 1, 'money must be 1 '
+assert ch.inventory.remove_item("money", 1) is True, "remove money must be False"
 
-assert ch.inventory.remove_item('money', 1) is True, 'remove money must be False'
-
-assert ch.inventory.remove_item('money', 1) is False, 'remove money must be False'
+assert ch.inventory.remove_item("money", 1) is False, "remove money must be False"

@@ -4,7 +4,7 @@ class BankAccount:
     def __init__(self, owner: str, initial_balance: float = 0.0) -> None:
         self.owner = owner
         if initial_balance < 0:
-            raise ValueError('Initial balance cannot be negative')
+            raise ValueError("Initial balance cannot be negative")
         self._balance = float(initial_balance)
 
     @property
@@ -24,8 +24,7 @@ class BankAccount:
         return True
 
     def __str__(self) -> str:
-        return f'{self.owner} - Balance: ${self._balance:.2f}'
+        return f"{self.owner} - Balance: ${self._balance:.2f}"
 
     def __repr__(self) -> str:
         return f"BankAccount(owner={self.owner!r}, initial_balance={self._balance})"
-
