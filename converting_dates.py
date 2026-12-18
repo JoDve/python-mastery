@@ -6,9 +6,9 @@
 # 3. When a filename is found, renames the file with the month and days swapped to make it European-style
 # Use the shutil.move() function to do the renaming
 
+import os
 from pathlib import Path
 import re
-import os
 import shutil
 
 cwd = Path.cwd() # Current working directory

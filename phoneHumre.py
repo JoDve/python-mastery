@@ -1,6 +1,7 @@
+from humre import *
+
 import re
 
-from humre import *
 phone_regex = group(
     optional_group(either(exactly(3,DIGIT), # Area code
                    OPEN_PAREN + exactly(3,DIGIT) + CLOSE_PAREN)),

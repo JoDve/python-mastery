@@ -1,8 +1,9 @@
 # backup_to_zip.py - Copies an entire folder and its contents into
 # a Zip file whose filename increments 
 
-import zipfile, os
 from pathlib import Path
+import zipfile
+import os
 
 def backup_to_zip(folder):
     # Back up the entire contents  of "folder" into a ZIP file.

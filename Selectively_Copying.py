@@ -2,20 +2,20 @@
 # (such as .pdf or .jpg). Copy these files from their current location to a new folder.
 
 from pathlib import Path
-import os, shutil, re
+import os
+import shutil
+import re
 
 # Ask the user to enter the path of the directory that want to copy and type of file
-path_folder = Path(input('\nEnter the path of the folder that you want to analize: \n>'))
+path_folder = Path(input('\nEnter the path of the folder that you want to analyzed: \n>'))
 extension_file = input('\nEnter the extension (.txt, .pdf) of type of file you want to copy. \n>').lower()
-print('')
+
 if extension_file[0] != '.':
     extension_file = '.' + extension_file
 
 # Create the new folder (directory) and copy all files into the path to the new folder
 if path_folder.exists(): # Failfast to confirm if the path exists
-
     num = 1 # Set number to add the version of folder
-
     # Create the new folder
     while True:
         # If the folder doesn't exist create a base folder
@@ -29,10 +29,8 @@ if path_folder.exists(): # Failfast to confirm if the path exists
             name_directory = f'{extension_file[1:]}_folder{num}' # Store the version-name of folder in name_directory variabler
             break
         num += 1 # Add new versions if they exists
-    
     # Create a regex to find based folder or old versions
     pattern_name = re.compile(rf'{extension_file[1:]}_folder\d*')
-
     # Walks through of folder tree and searches for files with extension
     for folder_name, subfolders, filenames in os.walk(path_folder):
         # valuate if the pattern is into folder_name

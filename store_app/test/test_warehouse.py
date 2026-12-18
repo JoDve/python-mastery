@@ -1,6 +1,6 @@
-import pytest
-
 from core.warehouse import Warehouse
+
+import pytest
 
 @pytest.fixture
 def warehouse_instance() -> Warehouse:
