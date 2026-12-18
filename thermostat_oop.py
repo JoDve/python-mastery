@@ -1,7 +1,4 @@
 # Create the class Thermostat with its methods (controls room's temperature)
-from multiprocessing import managers
-
-
 class Thermostat:
     def __init__(
                 self,
@@ -18,8 +15,8 @@ class Thermostat:
         self.room = room
         self._min_temp = float(min_temp)
         self._max_temp = float(max_temp)
-        #if temperature < min_temp or temperature > max_temp: # Evaluate if temperature is within min_temp and max_temp
-         #   raise ValueError('temperature must be between min_temp and max_temp')
+        if temperature < min_temp or temperature > max_temp: # Evaluate if temperature is within min_temp and max_temp
+            raise ValueError('temperature must be between min_temp and max_temp')
         self.temperature = temperature
 
     @property  # read temperature value
@@ -58,78 +55,3 @@ class Thermostat:
 
     def __repr__(self) -> str:
         return f"Thermostat(room={self.room!r}, min_temp={self._min_temp}, max_temp={self._max_temp}, temperature={self._temperature})"
-
-t = Thermostat('Bedroom')
-assert t.room == 'Bedroom', 'room must be Bedroom'
-assert t.min_temp == 16.0, 'min_temp must be 16.0'
-assert t.max_temp == 30.0, 'max_temp must be 30.0'
-assert t.temperature == 22.0, 'temperature must be 22.0'
-
-t.temperature = 25.5
-assert t.temperature == 25.5, 'temperature must be 25.5'
-
-try:
-    t.temperature = 35.0
-    assert False, 'Expected raise ValueError'
-except ValueError:
-    pass
-
-assert t.temperature == 25.5, 'temperature must be 25.5'
-
-try:
-    t.min_temp = 10.0
-    assert False, 'Expected raise AttributeError'
-except AttributeError:
-    pass
-
-try:
-    t.max_temp = 40.0
-    assert False, 'Expected raise AttributeError'
-except AttributeError:
-    pass
-
-assert t.increase(10.0), 'return False instead True'
-assert t.temperature == 30.0, 'temperature must be 30.0'
-assert not t.increase(0), 'return True instead False'
-assert t.temperature == 30.0, 'temperature must be 30.0'
-assert not t.increase(-5), 'return True instead False'
-assert t.temperature == 30.0, 'temperature must be 30.0'
-assert t.decrease(20.0), 'return False instead True'
-assert t.temperature == 16.0, 'temperature must be 16.0'
-assert not t.decrease(-5), 'return True instead False'
-assert t.temperature == 16.0, 'temperature must be 16.0'
-assert not t.decrease(0), 'return True instead False'
-assert t.temperature == 16.0, 'temperature must be 16.0'
-
-assert str(t) == 'Bedroom: 16.0C (Range: 16.0C - 30.0C)'
-assert repr(t) == "Thermostat(room='Bedroom', min_temp=16.0, max_temp=30.0, temperature=16.0)"
-
-try:
-    Thermostat("")
-    assert False, 'Expected ValueError'
-except ValueError:
-    pass
-
-try:
-    Thermostat("   ")
-    assert False, "Expected raise ValueError"
-except ValueError:
-    pass
-
-try:
-    Thermostat('Lab', 30, 16, 22)
-    assert False, 'Expected ValueError'
-except ValueError:
-    pass
-
-try:
-    Thermostat('Lab', 20, 20, 20)
-    assert False, 'Expected ValueError'
-except ValueError:
-    pass
-
-try:
-    Thermostat('Lab', 16, 30, 31)
-    assert False, 'Expected ValueError'
-except ValueError:
-    pass

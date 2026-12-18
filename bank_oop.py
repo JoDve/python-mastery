@@ -1,7 +1,5 @@
 # Build a BankAcoount class with full type hints
 # and no print() call inside the methods:
-from logging import raiseExceptions
-
 class BankAccount:
     def __init__(self, owner: str, initial_balance: float = 0.0) -> None:
         self.owner = owner
