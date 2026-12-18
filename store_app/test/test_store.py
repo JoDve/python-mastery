@@ -1,6 +1,6 @@
 import pytest
-
 from core.store import Store
+
 
 @pytest.fixture
 def store_instance() -> Store:

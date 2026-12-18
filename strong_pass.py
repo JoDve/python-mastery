@@ -1,4 +1,5 @@
 import re
+
 NEWLINE_RE = re.compile(r'\s')
 UPPER_RE = re.compile(r'[A-Z]')
 LOWER_RE = re.compile(r'[a-z]')
@@ -18,11 +19,7 @@ def strongpass(password):
     if not LOWER_RE.search(password):
         return False
     
-    if not DIGIT_RE.search(password):
-        return False
-
-
-    return True
+    return not DIGIT_RE.search(password)
                         
 
 if strongpass(input('> Insert your password:  \n')):

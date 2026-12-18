@@ -12,9 +12,9 @@ def printTable(table):
     for values in range(len(table[0])):
         y = ''
         # Add every values (index 0, index 1 and so on) of each list in each iteration 
-        for index, items in enumerate(table):
+        for index in range(len(table)):
             y += (table[index][values]).rjust(10)
         
-        print(y)   
+        print(y)
 
 printTable(tableData)

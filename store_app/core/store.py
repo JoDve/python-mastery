@@ -1,5 +1,7 @@
 """ This module defines the Store Class and its methods """
+
 from core.warehouse import Warehouse
+
 
 class Store:
     def __init__(self,name: str, stock: dict[str, int] | None = None)-> None:

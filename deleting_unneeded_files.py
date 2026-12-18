@@ -6,9 +6,9 @@
 # or folders-say, ones that have a file size of more than 100mb. (Remember that, to get a file's size,
 # you can use os.path.getsize() from the os module.) Print these files with their absolute path to the screen.
 
-from pathlib import Path
 import os
 import sys
+from pathlib import Path
 
 # Ask the user enter the path of folder
 path_folder = Path(input('\nEnter the path of folder that you want to analyzed for largers files or subfolder\n>')).absolute()

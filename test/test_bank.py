@@ -2,6 +2,7 @@ import pytest
 
 from bank_oop import BankAccount
 
+
 def test_create_account() -> None:
     acc = BankAccount('Raul')
     assert acc.balance == 0.0

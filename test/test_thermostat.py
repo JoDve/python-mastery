@@ -1,38 +1,38 @@
 import pytest
-from pytest import fixture
 
 from thermostat_oop import Thermostat
+
 
 @pytest.fixture
 def current_thermostat() -> Thermostat:
     return Thermostat("current_thermostat")
 
-class TestThermostat():
+class TestThermostat:
 
     def test_new_thermostat(self) -> None:
         with pytest.raises(ValueError): # Try created a new instance with room empty
-            current_1 = Thermostat('')
-            assert False, "current_1 must not be created"
+            Thermostat('')
+            assert False, "Thermostat must not be created"
 
         with pytest.raises(ValueError): # Try
-            current_2 = Thermostat('   ')
-            assert False, "current_2 must not be created"
+            Thermostat('   ')
+            assert False, "Thermostat must not be created"
 
         with pytest.raises(ValueError):
-            current_3 = Thermostat('current_3', min_temp=22.0, max_temp=21.0, temperature=21.0)
-            assert False, "current_3 must not be created"
+            Thermostat('thermo_3', min_temp=22.0, max_temp=21.0, temperature=21.0)
+            assert False, "Thermostat must not be created"
 
         with pytest.raises(ValueError):
-            current_4 = Thermostat('current_3', min_temp=30.0, max_temp=30.0, temperature=30.0)
-            assert False, "current_4 must not be created"
+            Thermostat('thermo_4', min_temp=30.0, max_temp=30.0, temperature=30.0)
+            assert False, "Thermostat must not be created"
 
         with pytest.raises(ValueError):
-            current_5 = Thermostat('current_3', min_temp=24.0, max_temp=30.0, temperature=23.0)
-            assert False, "current_5 must not be created"
+            Thermostat('thermo_5', min_temp=24.0, max_temp=30.0, temperature=23.0)
+            assert False, "Thermostat must not be created"
 
         with pytest.raises(ValueError):
-            current_6 = Thermostat('current_3', min_temp=21.0, max_temp=30.0, temperature=31.0)
-            assert False, "current_6 must not be created"
+            Thermostat('thermo_6', min_temp=21.0, max_temp=30.0, temperature=31.0)
+            assert False, "Thermostat must not be created"
 
     def test_current_thermostat(self,current_thermostat) -> None:
         thermo = current_thermostat

@@ -2,8 +2,8 @@
 # for any line that matches a user-supplied regular expression, 
 # then prints the results to the screen.
 
-from pathlib import Path # Import Path module
-import re # Import re module
+import re  # Import re module
+from pathlib import Path  # Import Path module
 
 # Create the regular expression that user supplied
 

@@ -2,6 +2,7 @@
 
 from core.store import Store
 
+
 def main() -> None:
     base_stock = {'Milk': 3, 'Soda': 6, 'Butter': 4}
 
