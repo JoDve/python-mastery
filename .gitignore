@@ -5,5 +5,4 @@ __pycache__/
 *.txt
 !requirements.txt
 .idea/
-*.toml
 .pytest_cache
