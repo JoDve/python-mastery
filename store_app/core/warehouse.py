@@ -18,9 +18,7 @@ class Warehouse:
     def remove_stock(self, product: str, quantity: int = 1) -> bool:
         ''' Method to remove product stock from warehouse'''
         current = self.stock.get(product)
-        if quantity <= 0 or current is None:
-            return False
-        elif current < quantity:
+        if quantity <= 0 or current is None or current < quantity:
             return False
         self.stock[product] = max(0, self.stock[product] - quantity)
         if self.stock[product] == 0:

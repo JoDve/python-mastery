@@ -14,9 +14,7 @@ class Character:
 
     def is_alive(self) -> bool:
         ''' A simple method to determine if the character is alive '''
-        if self.hp > 0:
-            return True
-        return False
+        return self.hp > 0
 
     def __str__(self) -> str: # Return a user-facing string of basic stats of a player
         '''__str__ method specific for character'''

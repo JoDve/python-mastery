@@ -1,6 +1,6 @@
-import pytest
-
 from bank_oop import BankAccount
+
+import pytest
 
 def test_create_account() -> None:
     acc = BankAccount('Raul')

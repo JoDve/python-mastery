@@ -1,5 +1,4 @@
 """ This is a refactoring of original store_oop.py """
-
 from core.store import Store
 
 def main() -> None:

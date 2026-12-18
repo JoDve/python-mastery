@@ -36,9 +36,7 @@ class Device:
 
     def is_on(self) -> bool:
         ''' A method to check if device is on'''
-        if self.battery > 0:
-            return True
-        return False
+        return self.battery > 0
 
     def __str__(self) -> str: # print for users
         return f'{self.brand} ({self.battery}%)'
